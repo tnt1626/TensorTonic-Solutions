@@ -8,6 +8,8 @@ def binomial_pmf_cdf(n, p, k):
     # sub-function to cumpute pmf
     def compute_pmf(n, p, i):
         return comb(n, i) * p**i * (1 - p)**(n - i)
+
+    # compute pmf
     pmf = compute_pmf(n, p, k)
 
     # compute cdf
