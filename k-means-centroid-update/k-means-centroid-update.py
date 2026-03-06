@@ -9,11 +9,13 @@ def k_means_centroid_update(points, assignments, k):
     centroids = [[0.0] * dimension for _ in range(k)]
     counts = [0] * k
 
+    # count total elements for each class
     for point, assignment in zip(points, assignments):
         counts[assignment] += 1
         for i in range(len(point)):
             centroids[assignment][i] += point[i]
 
+    # compute the average value for each centroid
     for i in range(k):
         if counts[i] > 0:
             for j in range(dimension):
