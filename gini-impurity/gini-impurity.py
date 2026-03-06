@@ -15,8 +15,6 @@ def gini_impurity(y_left, y_right):
         
     n_left, n_right = len(y_left), len(y_right)
     n = n_left + n_right
-    if n == 0:
-        return 0.0
     
     y_left = np.array(y_left)
     y_right = np.array(y_right)
@@ -24,6 +22,4 @@ def gini_impurity(y_left, y_right):
     gini_left = gini(y_left)
     gini_right = gini(y_right)
 
-    gini_split = (n_left * gini_left + n_right * gini_right) / n
-
-    return gini_split
+    return (n_left * gini_left + n_right * gini_right) / n if n else 0.0
